@@ -1,0 +1,50 @@
+{
+  "name": "claude-glm-button",
+  "displayName": "Claude GLM Button",
+  "description": "Add a Claude GLM button next to the Claude Code button - routes Claude to Z.ai's GLM endpoint",
+  "version": "1.0.0",
+  "publisher": "matt",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "icon": "resources/icon.png",
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeGlm.open",
+        "title": "Claude GLM: Open in Terminal",
+        "icon": {
+          "light": "resources/green-icon.svg",
+          "dark": "resources/green-icon.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "claudeGlm.open",
+          "when": "!config.claudeCode.useTerminal",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "claudeGlm.open",
+        "key": "ctrl+shift+alt+c",
+        "mac": "cmd+shift+alt+c",
+        "when": "!config.claudeCode.useTerminal"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}
